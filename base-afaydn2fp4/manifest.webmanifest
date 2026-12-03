@@ -1,0 +1,43 @@
+{
+ "name": "Parole Vive de base",
+ "short_name": "De base",
+ "description": "Version de base gratuite : trois versions de la Bible, assistant limité, 3 premiers chapitres de chaque livre enrichis.",
+ "lang": "fr",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#FFFCF8",
+ "theme_color": "#B8520A",
+ "categories": [
+  "books",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

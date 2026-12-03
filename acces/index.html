@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B1036">
+<title>Accès à Bible Parole Vive, version complète</title>
+<style>
+@font-face{font-family:Literata;font-weight:200 900;src:url(../complete-n1jscdjw49/fonts/literata-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../complete-n1jscdjw49/fonts/manrope-latin-wght-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(80% 70% at 50% 0%,#2B3A8C 0%,#141C5A 45%,#0B1036 100%);color:#F3EEDF;font-family:Manrope,system-ui,sans-serif}
+main{width:min(440px,100%);text-align:center}
+img{width:84px;height:84px;border-radius:24px;box-shadow:0 0 50px rgba(227,189,106,.5)}
+h1{font:600 34px/1.15 Literata,Georgia,serif;margin:22px 0 10px;color:#FFF3DA}
+p{color:#C7CCEB;line-height:1.55}
+form{margin-top:28px;display:grid;gap:12px}
+input{width:100%;padding:17px 18px;border-radius:16px;border:1.5px solid rgba(227,189,106,.5);background:rgba(255,255,255,.07);color:#FFF3DA;font:800 22px Manrope,sans-serif;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+input::placeholder{color:#7F88BC;letter-spacing:.08em;font-weight:600}
+input:focus-visible{outline:3px solid #E3BD6A;outline-offset:2px}
+button,a.b{display:inline-block;padding:16px 24px;border-radius:999px;border:0;font:800 17px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+button{background:linear-gradient(135deg,#F5D590,#E3BD6A);color:#1A1406}
+button[disabled]{opacity:.6}
+a.b{margin-top:12px;border:1.5px solid rgba(243,238,223,.4);color:#F3EEDF;font-size:15px}
+#msg{min-height:24px;margin-top:14px;font-weight:700;color:#FFB4A8}
+small{display:block;margin-top:26px;color:#8E96C8}
+</style></head><body><main>
+<img src="../complete-n1jscdjw49/img/logo.png" alt="">
+<h1>Entrez votre code d'accès</h1>
+<p>Ce code vous a été envoyé après votre don de 10 $. Il ouvre la version complète de Bible Parole Vive sur cet appareil.</p>
+<form id="f"><input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PV-XXXX-XXXX" maxlength="14" aria-label="Code d'accès"><button id="b" type="submit">Ouvrir la version complète</button></form>
+<div id="msg" role="alert"></div>
+<a class="b" id="wa" href="#">Je n'ai pas encore de code</a>
+<small>Un code fonctionne sur 3 appareils au maximum.</small>
+</main>
+<script>
+var WA="22508221954", MSG="Bonjour, j'aimerais effectuer un don pour la version complète de la Bible Parole Vive. Veuillez m'envoyer un lien de paiement des 10$";
+document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG);
+var dev; try{dev=localStorage.getItem("pv.dev"); if(!dev){dev=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); localStorage.setItem("pv.dev",dev)}}catch(e){dev="web-"+navigator.userAgent.length}
+var q=new URLSearchParams(location.search), next=q.get("next")||"/app-crfnz9clvg/"; if(next.charAt(0)!=="/"||next.indexOf("//")===0) next="/app-crfnz9clvg/";
+document.getElementById("f").onsubmit=function(e){e.preventDefault(); var b=document.getElementById("b"),m=document.getElementById("msg"); b.disabled=true; m.textContent="";
+ fetch("/api/activer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:document.getElementById("c").value,device:dev})}).then(function(r){return r.json()}).then(function(j){ if(j.ok){location.replace(next)} else {m.textContent=j.message||"Code refusé."; b.disabled=false} }).catch(function(){m.textContent="Connexion impossible. Vérifiez votre réseau et réessayez."; b.disabled=false})};
+</script></body></html>

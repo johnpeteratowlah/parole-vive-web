@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bible Parole Vive, la version complète · toute la Parole, tous les outils, sans réseau</title>
+<meta name="description" content="La Bible d'étude qui fonctionne sans connexion : cinq versions, assistant de concordance illimité, paroles de Jésus en rouge dans tous les livres, personnages, lieux et commentaires de Scofield. Don de 10 $.">
+<meta name="theme-color" content="#0B1036">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Bible Parole Vive, version complète">
+<meta property="og:description" content="Cinq versions, assistant illimité, paroles en rouge dans tous les livres, Scofield. Hors connexion. Don de 10 $.">
+<meta property="og:image" content="img/poster.jpg">
+<link rel="icon" href="img/logo.png">
+<style>
+@font-face{font-family:Literata;font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/literata-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:Literata;font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/literata-latin-opsz-italic.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin-wght-normal.woff2) format('woff2')}
+:root{--nuit:#0B1036;--lapis:#1F2C74;--lapis2:#2B3A8C;--or:#E3BD6A;--or2:#F5D590;--papier:#FBF8F1;--encre:#14172B;--gris:#5A5F78;--ligne:#E4DFD2;--parole:#B3261E;--serif:Literata,Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+.feat,.sec{overflow-x:clip}
+body{font-family:var(--sans);color:var(--encre);background:var(--papier);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.12}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;border-radius:999px;font:800 17px/1 var(--sans);text-decoration:none;cursor:pointer;border:0;transition:transform .15s,box-shadow .15s}
+.btn.or{background:linear-gradient(135deg,var(--or2),var(--or));color:#1A1406;box-shadow:0 10px 30px rgba(227,189,106,.35)}
+.btn.or:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(227,189,106,.5)}
+.btn.ln{background:transparent;color:#F3EEDF;border:1.5px solid rgba(243,238,223,.45)}
+.btn.ln:hover{border-color:var(--or);color:var(--or2)}
+.btn.nuit{background:var(--nuit);color:#FFF3DA}
+/* barre haute */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,16,54,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(227,189,106,.18)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.top .mk{display:flex;align-items:center;gap:10px;font:600 20px var(--serif);color:#FFF3DA;text-decoration:none}
+.top .mk img{width:34px;height:34px;border-radius:10px}
+.top .sp{flex:1}
+.top .btn{padding:11px 20px;font-size:15px}
+/* héros */
+.hero{background:radial-gradient(70% 90% at 78% 30%,#2B3A8C 0%,#141C5A 42%,var(--nuit) 100%);color:#F3EEDF;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;padding:78px 0 96px}
+.badge{display:inline-block;margin-bottom:22px;padding:8px 16px;border-radius:999px;border:1px solid rgba(227,189,106,.5);color:var(--or2);font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(40px,5.6vw,72px);color:#FFF3DA;text-wrap:balance}
+.hero .lead{margin-top:24px;font-size:clamp(17px,1.7vw,20px);max-width:52ch;color:#D5D9F2}
+.vl{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:26px 0 0}
+.vl li{padding:8px 15px;border-radius:999px;border:1px solid rgba(227,189,106,.55);background:rgba(227,189,106,.12);color:var(--or2);font-weight:700;font-size:14.5px}
+.snd{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap;padding:13px 20px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--or2),var(--or));color:#1A1406;font:800 15px var(--sans);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.snd.off{display:none}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;align-items:center}
+.hero .cta small{flex-basis:100%;color:#AEB5DE;font-size:14px;margin-top:2px}
+.hero .proofs{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(227,189,106,.25);color:#C7CCEB;font-size:14.5px;font-weight:600}
+.hero .proofs span::before{content:"✓";color:var(--or);margin-right:8px;font-weight:800}
+.hv{justify-self:center;position:relative;width:min(340px,80vw)}
+.hv::before{content:"";position:absolute;inset:-12% -24%;background:radial-gradient(closest-side,rgba(227,189,106,.42),transparent 70%)}
+.hv video{position:relative;width:100%;aspect-ratio:9/16;border-radius:32px;background:#000;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px #2a2f6b}
+.hv figcaption{position:relative;margin-top:14px;font-size:12.5px;color:#9AA2D2;text-align:center}
+.stage{position:relative;justify-self:center;width:min(360px,80vw)}
+.stage::before{content:"";position:absolute;inset:-14% -22%;background:radial-gradient(closest-side,rgba(227,189,106,.42),transparent 70%)}
+.ph{position:relative;border-radius:38px;background:#05060F;padding:9px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 2px #2a2f6b}
+.ph img{border-radius:30px;width:100%;height:auto;aspect-ratio:1/2}
+.stage .ph{transform:rotate(3deg)}
+.stage .ph.b{position:absolute;width:54%;left:-22%;bottom:-6%;transform:rotate(-7deg);z-index:2}
+/* vidéo */
+.vid{background:var(--nuit);color:#F3EEDF;padding:96px 0}
+.vid .wrap{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
+.vid video{width:min(330px,78vw);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 2px #2a2f6b;background:#000;aspect-ratio:9/16}
+.vid h2{font-size:clamp(32px,4vw,52px);color:#FFF3DA;max-width:16ch}
+.vid p{margin-top:20px;color:#C7CCEB;max-width:46ch;font-size:18px}
+.vid .note{margin-top:18px;font-size:13px;color:#8E96C8}
+/* fonctionnalités */
+.sec{padding:104px 0}
+.sec h2.big{font-size:clamp(32px,4.2vw,56px);max-width:20ch}
+.sec .intro{margin-top:18px;max-width:58ch;color:var(--gris);font-size:18px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:96px}
+.feat:nth-of-type(even) .tx{order:2}
+.feat .tx h3{font-size:clamp(26px,3vw,38px);max-width:18ch}
+.feat .tx p{margin-top:16px;color:var(--gris);font-size:17.5px;max-width:48ch}
+.feat .tx ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-weight:600;font-size:16px}
+.feat .tx li{padding-left:28px;position:relative}
+.feat .tx li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:2px;background:var(--parole)}
+.feat .pv{justify-self:center;width:min(320px,76vw);position:relative}
+.feat .pv::before{content:"";position:absolute;inset:8% -10% -6%;background:var(--bgc,#EFE6CF);border-radius:42px;z-index:0;transform:rotate(-3deg)}
+.feat .pv .ph{z-index:1;box-shadow:0 30px 60px rgba(20,23,43,.28),0 0 0 2px #1d2352}
+.feat .pv.duo .ph.s{position:absolute;width:56%;right:-26%;bottom:-6%;transform:rotate(5deg)}
+.rouge{color:var(--parole);font-family:var(--serif);font-style:italic}
+/* comparaison */
+.cmp{background:#F2ECDC}
+.tbl{margin-top:48px;border:1px solid var(--ligne);border-radius:22px;overflow:hidden;background:#fff}
+.tbl .r{display:grid;grid-template-columns:1.5fr 1fr 1fr;align-items:center;border-top:1px solid var(--ligne)}
+.tbl .r:first-child{border-top:0;background:var(--nuit);color:#FFF3DA}
+.tbl .r>div{padding:16px 20px;font-size:15.5px}
+.tbl .r>div:nth-child(n+2){text-align:center;font-weight:700}
+.tbl .r:first-child>div{font:600 18px var(--serif);padding:22px 20px}
+.tbl .r:first-child>div:last-child{color:var(--or2)}
+.tbl .no{color:#9a9fb4;font-weight:600}.tbl .ok{color:#1F7A4D}
+.tbl .r:not(:first-child)>div:last-child{background:#FFF9E8}
+/* don */
+.don{background:radial-gradient(80% 120% at 50% 0%,#2B3A8C 0%,#141C5A 50%,var(--nuit) 100%);color:#F3EEDF;text-align:center;padding:110px 0}
+.don h2{font-size:clamp(34px,4.6vw,60px);color:#FFF3DA;max-width:18ch;margin-inline:auto}
+.don .prix{margin:34px auto 6px;font:600 clamp(72px,12vw,132px)/1 var(--serif);color:var(--or2)}
+.don .prix sup{font-size:.36em;vertical-align:.95em;margin-left:6px;color:var(--or)}
+.don p.s{max-width:56ch;margin:18px auto 0;color:#C7CCEB;font-size:18px}
+.don .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:48px auto 0;text-align:left}
+.don .steps div{border:1px solid rgba(227,189,106,.3);border-radius:20px;padding:22px;background:rgba(255,255,255,.04)}
+.don .steps b{display:block;font:600 20px var(--serif);color:var(--or2);margin-bottom:8px}
+.don .steps span{font-size:15.5px;color:#C7CCEB}
+.don .cta{margin-top:44px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.don small{display:block;margin-top:20px;color:#8E96C8;font-size:14px}
+/* FAQ */
+.faq{max-width:780px;margin-top:40px}
+details{border-top:1px solid var(--ligne);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--ligne)}
+summary{cursor:pointer;font:600 20px var(--serif);list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--parole);font:400 28px/1 var(--sans)}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:var(--gris);font-size:17px}
+footer{background:var(--nuit);color:#AEB5DE;padding:44px 0 56px;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+footer a{color:var(--or2)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,16,54,.94);backdrop-filter:blur(8px);border-top:1px solid rgba(227,189,106,.3);display:none;align-items:center;gap:12px}
+.sticky span{color:#FFF3DA;font:600 15px/1.2 var(--serif);flex:1}
+.sticky .btn{padding:13px 20px;font-size:15px;white-space:nowrap}
+@media (max-width:860px){
+ .hero .wrap,.vid .wrap,.feat{grid-template-columns:1fr;gap:44px}
+ .hero .wrap{padding:52px 0 70px}.stage{margin-top:20px;width:min(300px,72vw)}
+ .stage .ph.b{left:-8%;width:50%}
+ .feat .pv.duo .ph.s{right:-8%;width:50%}
+ .feat:nth-of-type(even) .tx{order:0}
+ .vid .wrap{justify-items:center;text-align:center}.vid h2,.vid p{margin-inline:auto}
+ .sec{padding:72px 0}.feat{margin-top:72px}
+ .don .steps{grid-template-columns:1fr}
+ .tbl .r{grid-template-columns:1.3fr .8fr .8fr}.tbl .r>div{padding:12px 10px;font-size:14px}
+ .sticky{display:flex}body{padding-bottom:70px}
+ .top .btn{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+ .stage .ph:not(.b){animation:fl 7s ease-in-out infinite}
+ @keyframes fl{50%{transform:rotate(3deg) translateY(-10px)}}
+}
+
+/* animations des images (désactivées si l'utilisateur réduit les animations) */
+@media (prefers-reduced-motion:no-preference){
+ .ph{overflow:hidden}
+ .ph img{transform-origin:50% 30%;animation:kb 10s ease-in-out infinite alternate}
+ .ph.s img{animation-duration:12s;animation-direction:alternate-reverse}
+ @keyframes kb{from{transform:scale(1) translateY(0)}to{transform:scale(1.07) translateY(-2.5%)}}
+ .feat .pv .ph:not(.s){animation:fl2 7s ease-in-out infinite}
+ .feat .pv.duo .ph.s{animation:fl3 8s ease-in-out infinite}
+ @keyframes fl2{50%{transform:translateY(-12px)}}
+ @keyframes fl3{50%{transform:rotate(5deg) translateY(14px)}}
+ .feat .pv::before{animation:bg 9s ease-in-out infinite alternate}
+ @keyframes bg{from{transform:rotate(-3deg) scale(1)}to{transform:rotate(2deg) scale(1.04)}}
+ .hv::before{animation:glow 4s ease-in-out infinite alternate}
+ @keyframes glow{from{opacity:.55}to{opacity:1}}
+ .js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+ .js .rv.in{opacity:1;transform:none}
+ .js .feat .pv.rv{transform:translateY(60px) scale(.94)}
+ .js .feat .pv.rv.in{transform:none}
+ .btn.or{animation:pulse 3.2s ease-in-out infinite}
+ @keyframes pulse{50%{box-shadow:0 10px 40px rgba(227,189,106,.7)}}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+
+<header class="top"><div class="wrap">
+  <a class="mk" href="#haut"><img src="img/logo.png" alt="">Bible Parole Vive</a><span class="sp"></span>
+  <a class="btn or" href="#don" data-ev="header">Obtenir la version complète</a>
+</div></header>
+
+<main id="haut">
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="badge">Bible Parole Vive · la version complète</p>
+    <h1>Toute la Parole. Tous les outils. Même sans réseau.</h1>
+    <p class="lead">Une Bible d'étude qui retrouve n'importe quel passage à partir d'un souvenir, met les paroles de Jésus en rouge dans tous les livres et explique chaque personnage, chaque lieu, chaque verset. Dans votre poche, sans connexion, pour un don de 10 $.</p>
+    <ul class="vl" aria-label="Les cinq versions de la Bible incluses"><li>Louis Segond</li><li>Darby</li><li>Crampon</li><li>Le Semeur</li><li>Menge</li></ul>
+    <div class="cta">
+      <a class="btn or" href="#don" data-ev="hero">Obtenir la version complète · 10 $</a>
+      <small>Un seul don, aucun abonnement, aucune publicité.</small>
+    </div>
+    <div class="proofs"><span>Fonctionne hors connexion</span><span>Cinq versions de la Bible</span><span>Vos notes restent sur votre appareil</span></div>
+  </div>
+  <figure class="hv">
+    <video id="hvid" autoplay muted loop playsinline preload="auto" poster="img/poster.jpg"><source src="video.mp4" type="video/mp4"></video>
+    <button class="snd" id="snd" type="button" aria-label="Activer le son de la présentation"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3Zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>Écouter la présentation</button>
+  </figure>
+</div></section>
+
+
+
+<section class="sec" id="avantages"><div class="wrap">
+  <h2 class="big">Ce que vous gagnez avec la version complète</h2>
+  <p class="intro">La version de base vous laisse goûter à l'outil sur les trois premiers chapitres de chaque livre. La version complète le met à votre service sur toute la Bible, du premier verset de la Genèse au dernier de l'Apocalypse.</p>
+
+  <article class="feat">
+    <div class="tx">
+      <h3>Un assistant qui retrouve le passage à votre place</h3>
+      <p>Vous vous rappelez une scène, trois mots, une idée ? Décrivez-les comme vous les diriez à un ami. L'assistant compare toutes les versions, comprend les situations bibliques et vous propose les passages les plus proches, avec leurs concordances.</p>
+      <ul><li>Tous les résultats, sans plafond</li><li>Ouverture dans un mini-lecteur que l'on referme d'un geste</li><li>Fonctionne sans connexion, partout</li></ul>
+    </div>
+    <div class="pv duo" style="--bgc:#E6EAF8"><div class="ph"><img src="img/assistant.webp" alt="Assistant de concordance" width="520" height="1040" loading="lazy"></div><div class="ph s"><img src="img/minilecteur.webp" alt="Mini-lecteur sur Matthieu 14" width="520" height="1040" loading="lazy"></div></div>
+  </article>
+
+  <article class="feat">
+    <div class="tx">
+      <h3>Les paroles de Jésus en <span class="rouge">rouge</span>, dans tous les livres</h3>
+      <p>Les paroles de Jésus-Christ, de YHWH et de ses envoyés ressortent du texte d'un seul regard, de la Genèse à l'Apocalypse. Pas seulement dans les trois premiers chapitres.</p>
+      <ul><li>Repérage vérifié livre par livre</li><li>Activable ou désactivable à tout moment</li></ul>
+    </div>
+    <div class="pv" style="--bgc:#F6DDD9"><div class="ph"><img src="img/rouge.webp" alt="Paroles de Jésus en rouge, Jean 3" width="520" height="1040" loading="lazy"></div></div>
+  </article>
+
+  <article class="feat">
+    <div class="tx">
+      <h3>Chaque personnage et chaque lieu, expliqués d'un appui</h3>
+      <p>Qui est Lot ? Où se trouve Sodome ? Touchez un nom : sa famille, son histoire, le sens de son nom et tous les versets où il apparaît s'ouvrent aussitôt, avec des cartes pour les lieux.</p>
+      <ul><li>Généalogies et liens de parenté</li><li>Sens traditionnel des noms</li><li>Fiches dans tous les livres, pas seulement trois chapitres</li></ul>
+    </div>
+    <div class="pv" style="--bgc:#E5EEDC"><div class="ph"><img src="img/personnage.webp" alt="Fiche du personnage Lot" width="520" height="1040" loading="lazy"></div></div>
+  </article>
+
+  <article class="feat">
+    <div class="tx">
+      <h3>Le commentaire de Scofield, au bout du doigt</h3>
+      <p>Les notes de la célèbre Bible de référence Scofield (édition de 1917) s'ouvrent sous le verset, dans tous les livres. Introductions, thèmes, renvois : un maître d'étude à portée de main.</p>
+      <ul><li>Un appui sur « Sc » ouvre la note</li><li>Les références citées sont cliquables</li></ul>
+    </div>
+    <div class="pv" style="--bgc:#E2E4F2"><div class="ph"><img src="img/scofield.webp" alt="Commentaire de Scofield sur Genèse 1" width="520" height="1040" loading="lazy"></div></div>
+  </article>
+
+  <article class="feat">
+    <div class="tx">
+      <h3>Cinq versions côte à côte, avec intertitres et passages parallèles</h3>
+      <p>Segond, Darby, Crampon, Semeur et Menge dans la même application. Comparez verset par verset, retrouvez les intertitres et les passages parallèles, suivez les renvois entre crochets.</p>
+      <ul><li>Lecture parallèle de plusieurs versions</li><li>Livres deutérocanoniques inclus (Crampon et Menge)</li><li>Lexique biblique de plus de cent mots</li></ul>
+    </div>
+    <div class="pv duo" style="--bgc:#EFE6CF"><div class="ph"><img src="img/versions.webp" alt="Lecture parallèle de Jean 1 en Segond et Darby" width="520" height="1040" loading="lazy"></div><div class="ph s"><img src="img/intertitres.webp" alt="Intertitres et passages parallèles sur Matthieu 5" width="520" height="1040" loading="lazy"></div></div>
+  </article>
+
+  <article class="feat">
+    <div class="tx">
+      <h3>Votre étude, à votre rythme, de jour comme de nuit</h3>
+      <p>Verset du jour, rappel quotidien, plans de lecture, surlignages, notes et journal. Cinq thèmes de lecture, dont des modes sombres fait pour les yeux fatigués. Tout fonctionne hors connexion et vos données restent sur votre appareil.</p>
+      <ul><li>Plans de lecture et suivi de progression</li><li>Notes, favoris, surlignages et journal</li><li>Lecture audio du chapitre</li></ul>
+    </div>
+    <div class="pv" style="--bgc:#D9DBE8"><div class="ph"><img src="img/sombre.webp" alt="Thème sombre Anthracite, Jean 3" width="520" height="1040" loading="lazy"></div></div>
+  </article>
+</div></section>
+
+<section class="sec cmp" id="comparer"><div class="wrap">
+  <h2 class="big">Version de base ou version complète : la différence en un coup d'œil</h2>
+  <div class="tbl" role="table" aria-label="Comparaison des deux versions">
+    <div class="r" role="row"><div role="columnheader">Fonctionnalité</div><div role="columnheader">De base (gratuite)</div><div role="columnheader">Complète · 10 $</div></div>
+    <div class="r"><div>Versions de la Bible</div><div>3</div><div class="ok">5</div></div>
+    <div class="r"><div>Paroles de Jésus et de YHWH en rouge</div><div>3 premiers chapitres</div><div class="ok">Tous les livres</div></div>
+    <div class="r"><div>Personnages et lieux</div><div>3 premiers chapitres</div><div class="ok">Tous les livres</div></div>
+    <div class="r"><div>Commentaires de Scofield</div><div>3 premiers chapitres</div><div class="ok">Tous les livres</div></div>
+    <div class="r"><div>Assistant de concordance</div><div>3 résultats</div><div class="ok">Illimité</div></div>
+    <div class="r"><div>Intertitres et passages parallèles</div><div class="no">Non</div><div class="ok">Oui</div></div>
+    <div class="r"><div>Renvois entre crochets dans le texte</div><div class="no">Non</div><div class="ok">Oui</div></div>
+    <div class="r"><div>Lexique biblique</div><div class="no">Non</div><div class="ok">Oui</div></div>
+    <div class="r"><div>Bibles du Semeur et de Menge</div><div class="no">Non</div><div class="ok">Oui</div></div>
+    <div class="r"><div>Bandeau de présentation de la version complète</div><div>Oui</div><div class="ok">Aucun</div></div>
+  </div>
+</div></section>
+
+<section class="don" id="don"><div class="wrap">
+  <h2>Un don de 10 $ pour la Bible complète</h2>
+  <div class="prix">10<sup>$</sup></div>
+  <p class="s">Un seul don, pour toujours. Il vous ouvre toute la Bible d'étude et soutient la diffusion de la Parole.</p>
+  <div class="steps">
+    <div><b>1. Donnez 10 $</b><span>Écrivez-nous pour recevoir les moyens de don disponibles dans votre pays.</span></div>
+    <div><b>2. Recevez votre lien</b><span>Nous vous envoyons le lien de téléchargement de la version complète.</span></div>
+    <div><b>3. Étudiez sans limite</b><span>Installez l'application : elle fonctionne ensuite sans connexion.</span></div>
+  </div>
+  <div class="cta">
+    <a class="btn or" id="donBtn" href="#" rel="noopener">Je fais mon don de 10 $ sur WhatsApp</a>
+    <a class="btn ln" href="https://wa.me/22508221954">Nous écrire</a>
+  </div>
+  <small>Pas encore décidé ? <a href="../base-afaydn2fp4/" style="color:var(--or2)">Essayez d'abord la version de base gratuite.</a></small>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="big">Questions fréquentes</h2>
+  <div class="faq">
+    <details><summary>Faut-il une connexion Internet ?</summary><p>Non. Une fois l'application installée, les cinq versions, l'assistant, les personnages, les lieux et les commentaires fonctionnent entièrement hors connexion. Seules les cartes des lieux demandent un accès au réseau.</p></details>
+    <details><summary>Sur quels appareils fonctionne-t-elle ?</summary><p>Sur Android, sous forme d'application à installer, et dans le navigateur de tout téléphone ou ordinateur récent, où elle peut aussi être ajoutée à l'écran d'accueil.</p></details>
+    <details><summary>Pourquoi un don plutôt qu'un prix ?</summary><p>Parole Vive est un projet de diffusion de la Parole. Le don de 10 $ finance le travail de préparation des textes et la diffusion de la Parole.</p></details>
+    <details><summary>Que perd-on avec la version de base ?</summary><p>Elle reste complète pour lire : trois versions de la Bible sur tous les livres. Les outils d'étude (rouge, personnages, lieux, Scofield) sont limités aux trois premiers chapitres de chaque livre, l'assistant à trois résultats, et le lexique, les intertitres et les renvois sont absents.</p></details>
+    <details><summary>Mes notes sont-elles privées ?</summary><p>Oui. Vos notes, favoris, surlignages et journal restent enregistrés sur votre appareil.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>© John Peter Atowlah</div>
+  <div><a href="../base-afaydn2fp4/">Version de base gratuite</a> · <a href="https://wa.me/22508221954">Contact</a></div>
+</div></footer>
+
+<div class="sticky"><span>Version complète · 10 $</span><a class="btn or" href="#don">Obtenir</a></div>
+<script>
+/* Numéro WhatsApp du Centre au format international sans « + » (ex. 2250700000000). Vide : WhatsApp laisse choisir le contact. */
+const WA_NUM = "22508221954";
+const MSG = "Bonjour, j'aimerais effectuer un don pour la version complète de la Bible Parole Vive. Veuillez m'envoyer un lien de paiement des 10$";
+document.getElementById("donBtn").href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(MSG);
+</script>
+<script>
+(function(){var v=document.getElementById("hvid"),b=document.getElementById("snd");b.onclick=function(){v.muted=false;v.currentTime=0;v.controls=true;v.play();b.classList.add("off")};v.addEventListener("volumechange",function(){if(!v.muted)b.classList.add("off")})})();
+(function(){var els=document.querySelectorAll(".feat .tx,.feat .pv,.tbl,.don .steps div,details,.sec h2.big");els.forEach(function(e){e.classList.add("rv")});
+if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})})();
+</script>
+</body>
+</html>
